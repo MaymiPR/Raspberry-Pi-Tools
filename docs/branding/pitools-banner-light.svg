@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-label="Raspberry Pi Tools: everyday maintenance for a Raspberry Pi, one script each">
+  <!-- the mark: a small board with a shell prompt on it -->
+  <g transform="translate(544 20) scale(2)" fill="none"><rect x="9" y="17" width="78" height="62" rx="9" stroke="#C51A4A" stroke-width="5"/><g fill="#C51A4A"><circle cx="20" cy="28" r="3.5"/><circle cx="76" cy="28" r="3.5"/><circle cx="20" cy="68" r="3.5"/><circle cx="76" cy="68" r="3.5"/></g><path d="M30 38 L42 48 L30 58" stroke="#C51A4A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 59 H66" stroke="#C51A4A" stroke-width="6" stroke-linecap="round"/></g>
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">
+    <text x="640" y="290" font-size="84" font-weight="700" fill="#C51A4A" letter-spacing="1">Raspberry Pi Tools</text>
+    <text x="640" y="338" font-size="28" fill="#3b3d42">Everyday maintenance for a Raspberry Pi, one script each</text>
+    <text x="640" y="392" font-size="20" fill="#7a7d82" letter-spacing="1">Update   ·   Clean   ·   Monitor   ·   Docker   ·   Open source</text>
+  </g>
+</svg>
