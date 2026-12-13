@@ -24,3 +24,8 @@ Then run the changed tool on a Raspberry Pi and say in the pull request which Pi
 
 Use the issue templates for bugs and ideas. Report a security problem privately instead: see
 [SECURITY.md](SECURITY.md).
+
+## Deviations from the standard
+
+- One workflow, ShellCheck (`shellcheck.yml`), and no CI, release workflow or version tags: each tool is a single
+  shell script with nothing to build, and the installer downloads the tools from `main`.
