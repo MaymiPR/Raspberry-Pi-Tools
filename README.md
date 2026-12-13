@@ -1,44 +1,60 @@
-<div align="center">
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/branding/pitools-banner-dark.svg">
+    <img src="docs/branding/pitools-banner-light.svg" alt="Raspberry Pi Tools: everyday maintenance for a Raspberry Pi, one script each" width="100%">
+  </picture>
+</p>
 
-# 🍓 Raspberry Pi Tools
+<p align="center">
+  <a href="https://github.com/MaymiPR/Raspberry-Pi-Tools/actions/workflows/shellcheck.yml"><img alt="ShellCheck" src="https://github.com/MaymiPR/Raspberry-Pi-Tools/actions/workflows/shellcheck.yml/badge.svg"></a>
+  <img alt="Platform: Raspberry Pi OS" src="https://img.shields.io/badge/platform-Raspberry%20Pi%20OS-2a1d22">
+  <img alt="Shell: bash" src="https://img.shields.io/badge/shell-bash-2a1d22">
+  <img alt="Tested on: Bookworm" src="https://img.shields.io/badge/tested%20on-Bookworm-2a1d22">
+  <a href="LICENSE"><img alt="License: AGPL v3" src="https://img.shields.io/badge/license-AGPL--3.0-C51A4A"></a>
+  <a href="https://claude.com/claude-code"><img alt="Built with Claude Code" src="https://img.shields.io/badge/built%20with-Claude%20Code-D97757?logo=claude&logoColor=white"></a>
+</p>
 
-**Simple, single-file Bash scripts for everyday Raspberry Pi maintenance.**
+# Raspberry Pi Tools
 
-Update, clean, monitor, and manage Docker on your Pi with a single command each.
+Short Bash scripts for looking after a Raspberry Pi: update it, clean it, see how it is doing and manage its Docker
+containers, one command each. Every tool is a single file you can read before you run it.
 
-[![ShellCheck](https://github.com/MaymiPR/Raspberry-Pi-Tools/actions/workflows/shellcheck.yml/badge.svg)](https://github.com/MaymiPR/Raspberry-Pi-Tools/actions/workflows/shellcheck.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-![Platform](https://img.shields.io/badge/platform-Raspberry%20Pi%20OS-C51A4A?logo=raspberrypi&logoColor=white)
-![Shell](https://img.shields.io/badge/shell-bash-4EAA25?logo=gnubash&logoColor=white)
+| Tool | What it does | Needs `sudo` |
+|---|---|:---:|
+| **[Pi Updater](Pi-Updater.sh)** | Updates packages (`full-upgrade`) and the bootloader EEPROM, cleans up, then offers to reboot | ✅ |
+| **[Pi System Info](Pi-System-Info.sh)** | One screen: CPU temperature and usage, RAM, disk, uptime, LAN, Wi-Fi and public IP, hostname, OS | |
+| **[Pi Port Scanner](Pi-Port-Scanner.sh)** | Listening ports with protocol, process and service, active connections, and a summary | ✅ |
+| **[Pi Cleaner](Pi-Cleaner.sh)** | Removes unused packages, the apt cache, logs older than 7 days and old temp files, then reports the space freed | ✅ |
+| **[Pi Docker Status](Pi-Docker-Status.sh)** | Running and stopped containers, and installed images | |
+| **[Pi Docker Cleanup](Pi-Docker-Cleanup.sh)** | Removes stopped containers, unused images and unused volumes | |
+| **[Pi Docker Restart](Pi-Docker-Restart.sh)** | Lists the containers and restarts the one you pick | |
+| **[Pi Tools Installer](Pi-Tools-Installer.sh)** | Downloads every tool above into one folder and makes them executable | |
 
-</div>
+> Raspberry Pi Tools is an independent project. It is not affiliated with, endorsed by or sponsored by Raspberry Pi
+> Ltd. Raspberry Pi is their name and only says which computers the tools are written for.
 
----
+## How it was built
 
-## Contents
+Raspberry Pi Tools is made with Claude (Anthropic's AI): the scripts and this documentation. Every script passes
+[ShellCheck](https://www.shellcheck.net/), and a change to a tool runs on a Raspberry Pi before it is merged.
 
-- [How it was made](#how-it-was-made)
-- [Quick start](#quick-start)
-- [Tools](#tools)
-- [Usage](#usage)
-- [Requirements](#requirements)
-- [Safety notes](#safety-notes)
-- [Contributing](#contributing)
-- [License](#license)
+## Features
 
-## How it was made
-
-Raspberry Pi Tools was created entirely with [Claude](https://www.anthropic.com/claude), Anthropic's AI. Every line of code was written with Claude.
+- **One file per tool.** Nothing to build and nothing to install beyond what Raspberry Pi OS ships.
+- **Says what it is doing.** Each tool prints a banner and each step as it goes; the table above says which need
+  `sudo`.
+- **Install all or run one.** The installer puts every tool in one folder, or run any tool straight from GitHub.
+- **Short enough to read.** No script is longer than 90 lines, so you can check one before you pipe it into `bash`.
 
 ## Quick start
 
-Install every tool into `~/Documents/Pi-Tools`:
+On a Raspberry Pi, install every tool into `~/Documents/Pi-Tools`:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/MaymiPR/Raspberry-Pi-Tools/main/Pi-Tools-Installer.sh | bash
 ```
 
-Then run any of them:
+Check: run one of them.
 
 ```bash
 ~/Documents/Pi-Tools/Pi-System-Info.sh
@@ -50,41 +66,20 @@ To install somewhere else, set `INSTALL_DIR`:
 curl -fsSL https://raw.githubusercontent.com/MaymiPR/Raspberry-Pi-Tools/main/Pi-Tools-Installer.sh | INSTALL_DIR="$HOME/pi-tools" bash
 ```
 
-## Tools
-
-| Tool | What it does | Needs `sudo` |
-| --- | --- | :---: |
-| [**Pi Updater**](Pi-Updater.sh) | Updates packages (`full-upgrade`), the bootloader EEPROM, and cleans up afterwards, then offers to reboot. | ✅ |
-| [**Pi System Info**](Pi-System-Info.sh) | One-screen snapshot: CPU temperature and usage, RAM, disk, uptime, LAN/Wi-Fi/public IP, hostname, and OS. | — |
-| [**Pi Port Scanner**](Pi-Port-Scanner.sh) | Lists listening ports with protocol, process, and service name; shows active connections and a summary. | ✅ |
-| [**Pi Cleaner**](Pi-Cleaner.sh) | Removes unused packages, the apt cache, logs older than 7 days, and old temp files, then reports space freed. | ✅ |
-| [**Pi Docker Status**](Pi-Docker-Status.sh) | Shows running and stopped containers and installed images. | — |
-| [**Pi Docker Cleanup**](Pi-Docker-Cleanup.sh) | Removes stopped containers, unused images, and unused volumes. | — |
-| [**Pi Docker Restart**](Pi-Docker-Restart.sh) | Lists containers and restarts the one you pick. | — |
-| [**Pi Tools Installer**](Pi-Tools-Installer.sh) | Downloads all of the tools above into one folder and makes them executable. | — |
-
-> Docker tools assume your user is in the `docker` group. If not, run them with `sudo`.
+The installer always fetches the scripts from `main`, so running it again updates them.
 
 ## Usage
 
-Each tool can also be run directly without installing anything:
-
-<details>
-<summary><b>Pi Updater</b></summary>
+Run an installed tool from its folder, or any tool straight from GitHub without installing anything:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MaymiPR/Raspberry-Pi-Tools/main/Pi-Updater.sh | bash
-```
-</details>
-
-<details>
-<summary><b>Pi System Info</b></summary>
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/MaymiPR/Raspberry-Pi-Tools/main/Pi-System-Info.sh | bash
+curl -fsSL https://raw.githubusercontent.com/MaymiPR/Raspberry-Pi-Tools/main/Pi-<Name>.sh | bash
 ```
 
-```
+with `<Name>` one of `Updater`, `System-Info`, `Port-Scanner`, `Cleaner`, `Docker-Status`, `Docker-Cleanup` or
+`Docker-Restart`. Pi System Info, for example, prints:
+
+```text
 =============================
        PI SYSTEM INFO
 =============================
@@ -102,78 +97,52 @@ OS:           Debian GNU/Linux 12 (bookworm)
 
 =============================
 ```
-</details>
 
-<details>
-<summary><b>Pi Port Scanner</b></summary>
+**Read before you pipe.** Piping a download into `bash` runs it with your permissions. To look first:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MaymiPR/Raspberry-Pi-Tools/main/Pi-Port-Scanner.sh | bash
+curl -fsSLO https://raw.githubusercontent.com/MaymiPR/Raspberry-Pi-Tools/main/Pi-Cleaner.sh
+less Pi-Cleaner.sh
+bash Pi-Cleaner.sh
 ```
-</details>
 
-<details>
-<summary><b>Pi Cleaner</b></summary>
+What the tools remove or change:
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/MaymiPR/Raspberry-Pi-Tools/main/Pi-Cleaner.sh | bash
-```
-</details>
+| Tool | Removes or changes |
+|---|---|
+| Pi Updater | `apt full-upgrade` may install or remove packages to resolve dependencies; then offers a reboot |
+| Pi Cleaner | Unused packages, the apt cache, logs older than 7 days, old temp files |
+| Pi Docker Cleanup | `docker image prune -a` and `docker volume prune`: **every** image no container uses, and every unused volume with the data in it |
+| Pi Docker Restart | Restarts the container you pick |
 
-<details>
-<summary><b>Pi Docker Status</b></summary>
+The Docker tools expect your user to be in the `docker` group; otherwise run them with `sudo`.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/MaymiPR/Raspberry-Pi-Tools/main/Pi-Docker-Status.sh | bash
-```
-</details>
+## Compatibility
 
-<details>
-<summary><b>Pi Docker Cleanup</b></summary>
+| Raspberry Pi | OS | Notes |
+|---|---|---|
+| Any model | Raspberry Pi OS, or another Debian-based system | Tested on Raspberry Pi OS Bookworm |
+| Raspberry Pi 4, 400, 5 and newer | the same | Only these have the bootloader EEPROM that Pi Updater updates (`rpi-eeprom-update`) |
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/MaymiPR/Raspberry-Pi-Tools/main/Pi-Docker-Cleanup.sh | bash
-```
-</details>
-
-<details>
-<summary><b>Pi Docker Restart</b></summary>
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/MaymiPR/Raspberry-Pi-Tools/main/Pi-Docker-Restart.sh | bash
-```
-</details>
-
-## Requirements
-
-- A Raspberry Pi running **Raspberry Pi OS** (or another Debian-based distro)
-- `bash` and `curl` (preinstalled on Raspberry Pi OS)
-- `sudo` access for the tools marked above
-- [Docker](https://docs.docker.com/engine/install/debian/) for the Docker tools
-
-Tested on Raspberry Pi OS Bookworm. `rpi-eeprom-update` (used by Pi Updater) applies to Raspberry Pi 4, 400, 5, and newer.
-
-## Safety notes
-
-- **Read before you pipe.** Piping a script from the internet into `bash` runs it with your permissions. Every script here is short and readable, so check it on GitHub first or download it and inspect it:
-  ```bash
-  curl -fsSLO https://raw.githubusercontent.com/MaymiPR/Raspberry-Pi-Tools/main/Pi-Cleaner.sh
-  less Pi-Cleaner.sh
-  bash Pi-Cleaner.sh
-  ```
-- **Pi Docker Cleanup** runs `docker image prune -a` and `docker volume prune`. That removes **every** image not used by a container and every unused volume, including any data stored in those volumes.
-- **Pi Updater** uses `apt full-upgrade`, which may install or remove packages to resolve dependencies.
+You need `bash` and `curl` (both preinstalled on Raspberry Pi OS), `sudo` for the tools marked above, and
+[Docker](https://docs.docker.com/engine/install/debian/) for the Docker tools.
 
 ## Contributing
 
-Issues and pull requests are welcome. Please keep new tools:
+Found a bug? Open an [issue](https://github.com/MaymiPR/Raspberry-Pi-Tools/issues/new/choose) with the tool, your Pi
+model and your OS version. To change a tool or add one, read [CONTRIBUTING.md](CONTRIBUTING.md) for the style, the
+check and how a new tool reaches the installer.
 
-- self-contained in a single `Pi-<Name>.sh` file
-- in the same style as the existing scripts (banner, numbered steps)
-- passing [ShellCheck](https://www.shellcheck.net/), which runs automatically on every push and pull request
+## Security
 
-When you add a tool, also add it to the `TOOLS` list in [`Pi-Tools-Installer.sh`](Pi-Tools-Installer.sh) and to the table above.
+Several tools run with `sudo`, and the quick start pipes a download into `bash`. A way to make a tool delete, change
+or run something it does not say it will, or to make the installer fetch something other than this repository's
+scripts, is a security bug. Please report it privately, as described in [SECURITY.md](SECURITY.md), not in a public
+issue.
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Raspberry Pi Tools is open source under the [GNU Affero General Public License v3](LICENSE). It ships no third-party
+code.
+
+Raspberry Pi is a trademark of Raspberry Pi Ltd and is used only to say which computers the tools are written for.
